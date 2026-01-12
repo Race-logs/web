@@ -10,8 +10,6 @@ type ResultsListProps = {
 };
 
 export const ResultsTable = ({ results, onRedirect }: ResultsListProps) => {
-  let lastRace = "";
-
   const handleRaceDetailRedirect = (raceId: string) => {
     onRedirect(raceId);
   };
@@ -34,7 +32,7 @@ export const ResultsTable = ({ results, onRedirect }: ResultsListProps) => {
         </tr>
       </thead>
       <tbody>
-        {results.map((result) => {
+        {results.map((result, index) => {
           const {
             athlete: {
               id: athleteId,
@@ -54,8 +52,8 @@ export const ResultsTable = ({ results, onRedirect }: ResultsListProps) => {
             race: { name: raceName, id: raceId },
           } = result;
 
-          const showRaceHeader = raceId !== lastRace;
-          lastRace = raceId;
+          const previousRaceId = results[index - 1]?.race.id ?? null;
+          const showRaceHeader = raceId !== previousRaceId;
 
           return (
             <React.Fragment key={id}>
