@@ -14,14 +14,14 @@ export const useSearchQuerySync = () => {
     readQueryFromLocation(),
   );
 
-  const handlePopState = useCallback(() => {
-    setSearchQuery(readQueryFromLocation());
-  }, []);
-
   useEffect(() => {
+    const handlePopState = () => {
+      setSearchQuery(readQueryFromLocation());
+    };
+
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, [handlePopState]);
+  }, []);
 
   const writeSearchQuery = useCallback((value: string) => {
     if (typeof window === "undefined") return;
