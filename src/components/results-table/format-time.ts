@@ -1,4 +1,8 @@
 export const formatTime = (totalMillis: number): string => {
+  if (!Number.isFinite(totalMillis) || totalMillis < 0) {
+    return `0'00"`;
+  }
+
   const totalMs = Math.round(totalMillis);
   const hours = Math.floor(totalMs / 3_600_000);
   const minutes = Math.floor((totalMs % 3_600_000) / 60_000);

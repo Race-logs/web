@@ -14,4 +14,10 @@ describe("formatTime", () => {
   it("rounds to the nearest millisecond and omits decimals when unnecessary", () => {
     expect(formatTime(3_599_999.6)).toBe(`1:00'00"`);
   });
+
+  it("returns zero time for invalid inputs", () => {
+    expect(formatTime(NaN)).toBe(`0'00"`);
+    expect(formatTime(-1000)).toBe(`0'00"`);
+    expect(formatTime(Infinity)).toBe(`0'00"`);
+  });
 });
