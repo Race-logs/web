@@ -24,9 +24,9 @@ const baseResult: AthleteRaceResult = {
   bibNumber: 1,
   sportsClub: "Team Rocket",
   position: 1,
-  timeSeconds: 3600,
-  gapSeconds: 0,
-  paceMinKm: 4,
+  timeMillis: 3600000,
+  gapMillis: 0,
+  paceMillisPerKm: 240000,
 };
 
 const getRequiredElement = <T extends Element>(
@@ -275,9 +275,9 @@ describe("ResultsTable", () => {
     const result: AthleteRaceResult = {
       ...baseResult,
       id: "result-8",
-      timeSeconds: 3661,
-      gapSeconds: 12.5,
-      paceMinKm: 4.3,
+      timeMillis: 3661000,
+      gapMillis: 12500,
+      paceMillisPerKm: 258000,
       race: {
         ...baseResult.race,
         id: "race-6",
@@ -320,7 +320,7 @@ describe("ResultsTable", () => {
     expect(categoryCell).toHaveTextContent("SM-F");
     expect(categoryCell).toHaveTextContent("1988");
     expect(gapCell).toHaveTextContent(`0'12".500`);
-    expect(paceCell).toHaveTextContent("4.3");
+    expect(paceCell).toHaveTextContent(formatTime(result.paceMillisPerKm));
   });
 
   it("omits the hyphen between category and gender when category is empty", () => {
@@ -356,7 +356,7 @@ describe("ResultsTable", () => {
     const result: AthleteRaceResult = {
       ...baseResult,
       id: "result-10",
-      gapSeconds: 9.4,
+      gapMillis: 9400,
       athlete: {
         ...baseResult.athlete,
         id: "athlete-10",
@@ -372,14 +372,14 @@ describe("ResultsTable", () => {
       5,
       "gap cell",
     );
-    expect(gapCell).toHaveTextContent(`+${formatTime(9.4)}`);
+    expect(gapCell).toHaveTextContent(`+${formatTime(9400)}`);
   });
 
   it("shows no prefix when the gap is zero", () => {
     const result: AthleteRaceResult = {
       ...baseResult,
       id: "result-11",
-      gapSeconds: 0,
+      gapMillis: 0,
       athlete: {
         ...baseResult.athlete,
         id: "athlete-11",

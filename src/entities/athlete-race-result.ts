@@ -7,9 +7,9 @@ export type Gender = "M" | "F";
 export type AthleteRaceResult = GenericEntity & {
   athlete: Athlete;
   race: Race;
-  timeSeconds: number;
-  gapSeconds: number;
-  paceMinKm: number;
+  timeMillis: number;
+  gapMillis: number;
+  paceMillisPerKm: number;
   category: string;
   bibNumber: number;
   sportsClub: string;

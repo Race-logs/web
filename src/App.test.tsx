@@ -89,9 +89,9 @@ describe("App", () => {
     const fetchedResults: AthleteRaceResult[] = [
       {
         id: "remote-id",
-        timeSeconds: 3600,
-        gapSeconds: 0,
-        paceMinKm: 210,
+        timeMillis: 3600000,
+        gapMillis: 0,
+        paceMillisPerKm: 210000,
         athlete: {
           id: "athlete-remote-id",
           firstName: "Brigid",

@@ -1,5 +1,5 @@
-export const formatTime = (totalSeconds: number): string => {
-  const totalMs = Math.round(totalSeconds * 1000);
+export const formatTime = (totalMillis: number): string => {
+  const totalMs = Math.round(totalMillis);
   const hours = Math.floor(totalMs / 3_600_000);
   const minutes = Math.floor((totalMs % 3_600_000) / 60_000);
   const seconds = Math.floor((totalMs % 60_000) / 1000);

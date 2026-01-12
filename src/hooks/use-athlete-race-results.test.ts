@@ -22,9 +22,9 @@ afterEach(() => {
 const seedResults: AthleteRaceResult[] = [
   {
     id: "seed",
-    timeSeconds: 1,
-    gapSeconds: 0,
-    paceMinKm: 1,
+    timeMillis: 1000,
+    gapMillis: 0,
+    paceMillisPerKm: 60000,
     athlete: {
       id: "athlete-seed",
       firstName: "Seed",

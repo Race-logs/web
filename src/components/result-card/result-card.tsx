@@ -15,9 +15,9 @@ export const ResultCard = ({ result, onRedirect }: ResultCardProps) => {
     id,
     position,
     bibNumber,
-    paceMinKm,
-    timeSeconds,
-    gapSeconds,
+    paceMillisPerKm,
+    timeMillis,
+    gapMillis,
     category,
     sportsClub,
     athlete: { firstName, lastName, gender, yearOfBirth, id: athleteId },
@@ -36,7 +36,7 @@ export const ResultCard = ({ result, onRedirect }: ResultCardProps) => {
         <div className="result-card__placement">
           <span className="result-card__position">#{position}</span>
         </div>
-        <span className="result-card__time">{formatTime(timeSeconds)}</span>
+        <span className="result-card__time">{formatTime(timeMillis)}</span>
       </header>
       <div className="result-card__athlete">
         <p className="result-card__name">
@@ -74,14 +74,14 @@ export const ResultCard = ({ result, onRedirect }: ResultCardProps) => {
           <div>
             <dt>Gap</dt>
             <dd>
-              {gapSeconds === 0
-                ? formatTime(gapSeconds)
-                : `+${formatTime(gapSeconds)}`}
+              {gapMillis === 0
+                ? formatTime(gapMillis)
+                : `+${formatTime(gapMillis)}`}
             </dd>
           </div>
           <div>
             <dt>min/km</dt>
-            <dd>{paceMinKm}</dd>
+            <dd>{formatTime(paceMillisPerKm)}</dd>
           </div>
         </dl>
       ) : null}

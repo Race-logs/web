@@ -23,9 +23,9 @@ const baseResult: AthleteRaceResult = {
   bibNumber: 101,
   sportsClub: "Sky Alp Club",
   position: 1,
-  timeSeconds: 3600,
-  gapSeconds: 0,
-  paceMinKm: 4,
+  timeMillis: 3600000,
+  gapMillis: 0,
+  paceMillisPerKm: 240000,
 };
 
 describe("ResultCard", () => {
@@ -99,7 +99,7 @@ describe("ResultCard", () => {
   it("renders gap and category formatting correctly in details", async () => {
     const result: AthleteRaceResult = {
       ...baseResult,
-      gapSeconds: 12.5,
+      gapMillis: 12500,
       category: "",
       athlete: { ...baseResult.athlete, gender: "F" },
     };

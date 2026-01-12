@@ -23,9 +23,9 @@ const baseResult: AthleteRaceResult = {
   bibNumber: 101,
   sportsClub: "Sky Alp Club",
   position: 1,
-  timeSeconds: 3600,
-  gapSeconds: 0,
-  paceMinKm: 4,
+  timeMillis: 3600000,
+  gapMillis: 0,
+  paceMillisPerKm: 240000,
 };
 
 const getRequiredElement = <T extends Element>(
@@ -63,7 +63,7 @@ describe("ResultsCards", () => {
         athlete: { ...baseResult.athlete, id: "athlete-1", lastName: "Rossi" },
         position: 1,
         bibNumber: 11,
-        timeSeconds: 4200,
+        timeMillis: 4200000,
       },
       {
         ...baseResult,
@@ -72,7 +72,7 @@ describe("ResultsCards", () => {
         athlete: { ...baseResult.athlete, id: "athlete-2", lastName: "Verdi" },
         position: 2,
         bibNumber: 12,
-        gapSeconds: 90,
+        gapMillis: 90000,
       },
       {
         ...baseResult,

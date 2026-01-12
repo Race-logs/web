@@ -47,9 +47,9 @@ export const ResultsTable = ({ results, onRedirect }: ResultsListProps) => {
             bibNumber,
             sportsClub,
             position,
-            timeSeconds,
-            gapSeconds,
-            paceMinKm,
+            timeMillis,
+            gapMillis,
+            paceMillisPerKm,
             id,
             race: { name: raceName, id: raceId },
           } = result;
@@ -93,18 +93,18 @@ export const ResultsTable = ({ results, onRedirect }: ResultsListProps) => {
                   <span>{sportsClub}</span>
                 </td>
                 <td className="results-table__race-time">
-                  {formatTime(timeSeconds)}
+                  {formatTime(timeMillis)}
                 </td>
                 <td className="results-table__stacked-rows">
                   <span>{`${category}${category ? "-" : ""}${gender}`}</span>
                   <span>{yearOfBirth}</span>
                 </td>
                 <td>
-                  {gapSeconds === 0
-                    ? formatTime(gapSeconds)
-                    : `+${formatTime(gapSeconds)}`}
+                  {gapMillis === 0
+                    ? formatTime(gapMillis)
+                    : `+${formatTime(gapMillis)}`}
                 </td>
-                <td>{paceMinKm}</td>
+                <td>{formatTime(paceMillisPerKm)}</td>
               </tr>
             </React.Fragment>
           );
