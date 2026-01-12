@@ -12,12 +12,12 @@ type SearchButtonProps = {
 export const SearchButton = ({ onClick, status }: SearchButtonProps) => {
   switch (status) {
     case "disabled":
-      return <DisabledSearchButton key="disabled" />;
+      return <DisabledSearchButton />;
     case "loading":
-      return <LoadingSearchButton key="loading" />;
+      return <LoadingSearchButton />;
     case "retry":
-      return <RetrySearchButton key="retry" onClick={onClick} />;
+      return <RetrySearchButton onClick={onClick} />;
     default:
-      return <ReadySearchButton key="ready" onClick={onClick} />;
+      return <ReadySearchButton onClick={onClick} />;
   }
 };
