@@ -7,6 +7,8 @@ export const fetchWithRetry = async <T>(
   const fullUrl = new URL(url);
   fullUrl.searchParams.set("searchString", searchString);
 
+  let lastError: unknown;
+
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       const res = await fetch(fullUrl.toString(), {
@@ -16,10 +18,12 @@ export const fetchWithRetry = async <T>(
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return (await res.json()) as T;
     } catch (err) {
-      if (attempt === maxRetries) throw err;
-      await new Promise((r) => setTimeout(r, delayMs));
+      lastError = err;
+      if (attempt < maxRetries) {
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
     }
   }
 
-  throw new Error("Unexpected");
+  throw lastError;
 };
