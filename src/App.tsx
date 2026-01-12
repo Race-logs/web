@@ -11,21 +11,18 @@ import "./styles.css";
 export const App = () => {
   const { searchQuery, writeSearchQuery } = useSearchQuerySync();
   const [searchInput, setSearchInput] = useState(searchQuery);
-  const [searchString, setSearchString] = useState(searchQuery);
   const { data, error, loading } = useAthleteRaceResults(
-    searchString,
+    searchQuery,
     initialData,
   );
   const isMobile = useMediaQuery("(max-width: 767px)");
 
   useEffect(() => {
     setSearchInput(searchQuery);
-    setSearchString(searchQuery);
   }, [searchQuery]);
 
   const handleApplySearch = (value: string) => {
     setSearchInput(value);
-    setSearchString(value);
     writeSearchQuery(value);
   };
 
