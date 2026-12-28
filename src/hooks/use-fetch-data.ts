@@ -29,10 +29,7 @@ type SuccessState<T> = {
 };
 
 export type UseFetchResultType<T> =
-  | InitialState<T>
-  | LoadingState<T>
-  | ErrorState<T>
-  | SuccessState<T>;
+  InitialState<T> | LoadingState<T> | ErrorState<T> | SuccessState<T>;
 
 export const useFetchData = <T>(
   url: string,

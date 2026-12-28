@@ -12,7 +12,7 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "target": "esnext",
-    "types": ["react", "vitest", "@testing-library/jest-dom"],
+    "types": ["react", "vitest", "@testing-library/jest-dom/vitest"],
     "useDefineForClassFields": true,
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "allowJs": false,
