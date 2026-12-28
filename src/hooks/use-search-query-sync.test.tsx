@@ -31,6 +31,15 @@ const TestComponent = () => {
   );
 };
 
+const ServerComponent = ({
+  onResult,
+}: {
+  onResult: (result: SearchQuerySyncResult) => void;
+}) => {
+  onResult(useSearchQuerySync());
+  return null;
+};
+
 describe("useSearchQuerySync", () => {
   beforeEach(() => {
     window.history.replaceState({}, "", "/");
@@ -88,12 +97,13 @@ describe("useSearchQuerySync", () => {
 
     let hookResult: SearchQuerySyncResult | undefined;
 
-    const ServerComponent = () => {
-      hookResult = useSearchQuerySync();
-      return null;
-    };
-
-    renderToString(<ServerComponent />);
+    renderToString(
+      <ServerComponent
+        onResult={(result) => {
+          hookResult = result;
+        }}
+      />,
+    );
 
     try {
       if (!hookResult) throw new Error("Hook result not initialized");

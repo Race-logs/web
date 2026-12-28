@@ -4,28 +4,33 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { useState } from "react";
 import { SearchBar } from "./search-bar";
 
+const SearchBarHarness = ({
+  status = "idle",
+  onSearch,
+}: {
+  status?: "loading" | "error" | "idle";
+  onSearch: (value: string) => void;
+}) => {
+  const [searchString, setSearchString] = useState("");
+
+  return (
+    <SearchBar
+      searchString={searchString}
+      onChange={setSearchString}
+      onSearch={(next) => {
+        onSearch(next);
+        setSearchString(next);
+      }}
+      status={status}
+    />
+  );
+};
+
 describe("SearchBar", () => {
   const handleSearch = vi.fn();
 
-  const renderSearchBar = (status: "loading" | "error" | "idle" = "idle") => {
-    const Wrapper = () => {
-      const [searchString, setSearchString] = useState("");
-
-      return (
-        <SearchBar
-          searchString={searchString}
-          onChange={setSearchString}
-          onSearch={(next) => {
-            handleSearch(next);
-            setSearchString(next);
-          }}
-          status={status}
-        />
-      );
-    };
-
-    return render(<Wrapper />);
-  };
+  const renderSearchBar = (status: "loading" | "error" | "idle" = "idle") =>
+    render(<SearchBarHarness status={status} onSearch={handleSearch} />);
 
   beforeEach(() => {
     vi.clearAllMocks();
