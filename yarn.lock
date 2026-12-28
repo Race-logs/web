@@ -1689,9 +1689,9 @@ __metadata:
   linkType: hard
 
 "ip-address@npm:^10.0.1":
-  version: 10.0.1
-  resolution: "ip-address@npm:10.0.1"
-  checksum: 10c0/1634d79dae18394004775cb6d699dc46b7c23df6d2083164025a2b15240c1164fccde53d0e08bd5ee4fc53913d033ab6b5e395a809ad4b956a940c446e948843
+  version: 10.7.8
+  resolution: "ip-address@npm:10.7.8"
+  checksum: 10c0/46887045c3e0aef189e181af211a5f7f178f53ebd202a2de48b3cfa3b60fbe568b0dcc6bcdd1ccde30697942673570106a4010021eac5b80b4cd63ee659f6491
   languageName: node
   linkType: hard
 
